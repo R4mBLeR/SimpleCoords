@@ -3,6 +3,8 @@ package net.r4mble.simplecoords.config;
 public class ModConfigDefaults implements ModConfig {
     public static final float HudScale = 1f;
     public static final boolean showCoords = true;
+    public static final boolean showFractionalCoords = true;
+    public static final boolean showFullInfo = true;
     public static final boolean showFacing = false;
     public static final boolean showBiome = false;
     public static final boolean showFPS = false;
@@ -20,6 +22,14 @@ public class ModConfigDefaults implements ModConfig {
     }
 
     @Override
+    public boolean showFractionalCoords() {
+        return showFractionalCoords;
+    }
+
+    public boolean showFullInfo() {
+        return showFullInfo;
+    }
+
     public boolean showFacing() {
         return showFacing;
     }

@@ -40,21 +40,43 @@ public class CoordsHud implements HudRenderCallback {
                     double x = player.getX();
                     double y = player.getY();
                     double z = player.getZ();
-                    coords = String.format("X: %.2f Y: %.2f Z: %.2f", x, y, z).replace(',', '.');
+<<<<<<< HEAD
+                    if(SimpleCoordsClient.config.showFractionalCoords()) {
+                        if(SimpleCoordsClient.config.showFullInfo()) {
+                            coords = String.format("X: %.2f Y: %.2f Z: %.2f", x, y, z).replace(',', '.');
+                        } else {
+                            coords = String.format("%.2f %.2f %.2f", x, y, z).replace(',', '.');
+                        }
+                    } else {
+                        long IntX = Math.round(x);
+                        long IntY = Math.round(y);
+                        long IntZ = Math.round(z);
+                        if(SimpleCoordsClient.config.showFullInfo()) {
+                            coords = String.format("X: %d Y: %d Z: %d", IntX, IntY, IntZ).replace(',', '.');
+                        } else {
+                            coords = String.format("%d %d %d", IntX, IntY, IntZ).replace(',', '.');
+                        }
+                    }
                     textWidth = Math.max(textWidth, client.textRenderer.getWidth(coords));
                     drawCount++;
 
                 }
                 if (SimpleCoordsClient.config.showFacing()) {
                     facing = player.getHorizontalFacing().toString();
-                    facing = "Facing: " + facing.substring(0, 1).toUpperCase() + facing.substring(1);
+                    facing = facing.substring(0, 1).toUpperCase() + facing.substring(1);
+                    if(SimpleCoordsClient.config.showFullInfo()) {
+                        facing = "Facing: " + facing;
+                    }
                     textWidth = Math.max(textWidth, client.textRenderer.getWidth(facing));
                     facingNumber = drawCount;
                     drawCount++;
 
                 }
                 if (SimpleCoordsClient.config.showBiome()) {
-                    biome = "Biome: " + player.getWorld().getBiome(player.getBlockPos()).getIdAsString();
+                    biome = player.getWorld().getBiome(player.getBlockPos()).getIdAsString();
+                    if(SimpleCoordsClient.config.showFullInfo()) {
+                        biome = "Biome: " + biome;
+                    }
                     textWidth = Math.max(textWidth, client.textRenderer.getWidth(biome));
                     biomeNumber = drawCount;
                     drawCount++;
