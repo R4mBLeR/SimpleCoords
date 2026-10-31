@@ -8,6 +8,7 @@ import me.shedaniel.autoconfig.annotation.ConfigEntry;
 public class ModConfigData implements ConfigData, ModConfig {
     public float HudScale = ModConfigDefaults.HudScale;
     public boolean showCoords = ModConfigDefaults.showCoords;
+    public boolean showFullInfo = ModConfigDefaults.showFullInfo;
     public boolean showFractionalCoords = ModConfigDefaults.showFractionalCoords;
     public boolean showFacing = ModConfigDefaults.showFacing;
     public boolean showBiome = ModConfigDefaults.showBiome;
@@ -33,6 +34,11 @@ public class ModConfigData implements ConfigData, ModConfig {
     @Override
     public boolean showFractionalCoords() {
         return showFractionalCoords;
+    }
+
+    @Override
+    public boolean showFullInfo() {
+        return showFullInfo;
     }
 
     @Override
