@@ -1,6 +1,5 @@
 package net.r4mble.simplecoords.gui;
 
-import com.mojang.authlib.minecraft.client.MinecraftClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -48,7 +47,6 @@ public class CoordsHud {
                     double x = player.getX();
                     double y = player.getY();
                     double z = player.getZ();
-<<<<<<< HEAD
                     if(SimpleCoordsClient.config.showFractionalCoords()) {
                         if(SimpleCoordsClient.config.showFullInfo()) {
                             coords = String.format("X: %.2f Y: %.2f Z: %.2f", x, y, z).replace(',', '.');
@@ -65,27 +63,27 @@ public class CoordsHud {
                             coords = String.format("%d %d %d", IntX, IntY, IntZ).replace(',', '.');
                         }
                     }
-                    textWidth = Math.max(textWidth, client.textRenderer.getWidth(coords));
+                    textWidth = Math.max(textWidth, client.gui.getFont().width(coords));
                     drawCount++;
 
                 }
                 if (SimpleCoordsClient.config.showFacing()) {
-                    facing = player.getHorizontalFacing().toString();
+                    facing = player.getDirection().getName();
                     facing = facing.substring(0, 1).toUpperCase() + facing.substring(1);
                     if(SimpleCoordsClient.config.showFullInfo()) {
                         facing = "Facing: " + facing;
                     }
-                    textWidth = Math.max(textWidth, client.textRenderer.getWidth(facing));
+                    textWidth = Math.max(textWidth, client.gui.getFont().width(facing));
                     facingNumber = drawCount;
                     drawCount++;
 
                 }
                 if (SimpleCoordsClient.config.showBiome()) {
-                    biome = player.getWorld().getBiome(player.getBlockPos()).getIdAsString();
+                    biome = player.level().getBiome(player.blockPosition()).getRegisteredName();
                     if(SimpleCoordsClient.config.showFullInfo()) {
                         biome = "Biome: " + biome;
                     }
-                    textWidth = Math.max(textWidth, client.textRenderer.getWidth(biome));
+                    textWidth = Math.max(textWidth, client.gui.getFont().width(biome));
                     biomeNumber = drawCount;
                     drawCount++;
                 }
