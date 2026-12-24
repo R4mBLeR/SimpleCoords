@@ -20,7 +20,7 @@ public class ModMenuIntegration implements ModMenuApi {
                 return AutoConfigClient.getConfigScreen(ModConfigData.class, screen).get();
             }
             return new ConfirmScreen(
-                    confirmed -> Minecraft.getInstance().setScreen(screen),
+                    confirmed -> Minecraft.getInstance().gui.setScreen(screen),
                     Component.literal("§cCloth Config API Required"),
                     Component.literal("Install Cloth Config API to use the configuration screen."),
                     Component.literal("Download from CurseForge or Modrinth"),

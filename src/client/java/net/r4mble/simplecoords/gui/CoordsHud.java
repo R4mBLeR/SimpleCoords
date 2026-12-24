@@ -29,7 +29,7 @@ public class CoordsHud {
         Minecraft client = Minecraft.getInstance();
         Player player = client.player;
         if (player != null) {
-            int textHeight = client.gui.getFont().lineHeight;
+            int textHeight = client.gui.hud.getFont().lineHeight;
             int textWidth = 0;
             int drawCount = 0;
             String coords = "";
@@ -63,7 +63,7 @@ public class CoordsHud {
                             coords = String.format("%d %d %d", IntX, IntY, IntZ).replace(',', '.');
                         }
                     }
-                    textWidth = Math.max(textWidth, client.gui.getFont().width(coords));
+                    textWidth = Math.max(textWidth, client.gui.hud.getFont().width(coords));
                     drawCount++;
 
                 }
@@ -73,7 +73,7 @@ public class CoordsHud {
                     if(SimpleCoordsClient.config.showFullInfo()) {
                         facing = "Facing: " + facing;
                     }
-                    textWidth = Math.max(textWidth, client.gui.getFont().width(facing));
+                    textWidth = Math.max(textWidth, client.gui.hud.getFont().width(facing));
                     facingNumber = drawCount;
                     drawCount++;
 
@@ -83,13 +83,13 @@ public class CoordsHud {
                     if(SimpleCoordsClient.config.showFullInfo()) {
                         biome = "Biome: " + biome;
                     }
-                    textWidth = Math.max(textWidth, client.gui.getFont().width(biome));
+                    textWidth = Math.max(textWidth, client.gui.hud.getFont().width(biome));
                     biomeNumber = drawCount;
                     drawCount++;
                 }
                 if (SimpleCoordsClient.config.showFPS()) {
                     fps = client.getFps() + " fps";
-                    textWidth = Math.max(textWidth, client.gui.getFont().width(fps));
+                    textWidth = Math.max(textWidth, client.gui.hud.getFont().width(fps));
                     fpsNumber = drawCount;
                     drawCount++;
 
